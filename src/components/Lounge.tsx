@@ -22,22 +22,10 @@ const SPARKS = Array.from({ length: 16 }, (_, i) => ({
 
 type Want = 'auto' | 'play' | 'pause'
 
-function Icon({ name }: { name: 'play' | 'pause' | 'muted' | 'sound' }) {
+function Icon({ name }: { name: 'play' | 'pause' }) {
   const paths = {
     play: <path d="M7 4.5v11l9-5.5z" fill="currentColor" />,
     pause: <path d="M6 4.5h3v11H6zM11 4.5h3v11h-3z" fill="currentColor" />,
-    muted: (
-      <>
-        <path d="M3.5 7.5h3l4-3.5v12l-4-3.5h-3z" fill="currentColor" />
-        <path d="m13 7.5 5 5m0-5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </>
-    ),
-    sound: (
-      <>
-        <path d="M3.5 7.5h3l4-3.5v12l-4-3.5h-3z" fill="currentColor" />
-        <path d="M13.5 7a4 4 0 0 1 0 6M15.5 4.8a7 7 0 0 1 0 10.4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </>
-    ),
   }
   return (
     <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
@@ -56,7 +44,6 @@ export function Lounge() {
   const [slide, setSlide] = useState(0)
   const [want, setWant] = useState<Want>('auto')
   const [playing, setPlaying] = useState(false)
-  const [muted, setMuted] = useState(true)
 
   useEffect(() => {
     const el = sectionRef.current
@@ -83,7 +70,7 @@ export function Lounge() {
     return () => window.clearInterval(t)
   }, [reduced, visible, slide])
 
-  // The clip plays by itself (muted) while in view, unless paused or motion is reduced.
+  // The clip plays by itself (it has no sound track) while in view, unless paused or motion is reduced.
   useEffect(() => {
     const v = video.current
     if (!v || !near) return
@@ -115,16 +102,6 @@ export function Lounge() {
       setPlaying(false)
       v.pause()
     }
-  }
-
-  // Sound just unmutes in place: no seeking, so there is no stall.
-  const toggleSound = () => {
-    const v = video.current
-    if (!v) return
-    const next = !v.muted
-    v.muted = next
-    setMuted(next)
-    if (!next && v.paused) play(v)
   }
 
   return (
@@ -193,7 +170,7 @@ export function Lounge() {
                 ref={video}
                 src={near ? clip : undefined}
                 poster={award2}
-                muted={muted}
+                muted
                 playsInline
                 preload="metadata"
                 aria-label="Video: Shrey receiving the Rising Star Award on stage"
@@ -214,14 +191,6 @@ export function Lounge() {
                 <Icon name={playing ? 'pause' : 'play'} />
               </button>
               <span className="mono">THE MOMENT · 0:14</span>
-              <button
-                type="button"
-                onClick={toggleSound}
-                aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
-                aria-pressed={!muted}
-              >
-                <Icon name={muted ? 'muted' : 'sound'} />
-              </button>
             </div>
           </div>
           <figcaption className="mono">IN-FLIGHT ENTERTAINMENT · CH 01</figcaption>
