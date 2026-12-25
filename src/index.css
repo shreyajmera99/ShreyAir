@@ -935,13 +935,13 @@ dd {
 }
 
 .board {
-  min-width: 1120px;
+  min-width: 1170px;
   font-family: var(--mono);
 }
 
 .board__row {
   display: grid;
-  grid-template-columns: 96px 84px 380px minmax(0, 1fr) 352px;
+  grid-template-columns: 96px 84px 430px minmax(0, 1fr) 352px;
   gap: 16px;
   align-items: center;
   padding: 14px 0;
@@ -970,6 +970,80 @@ dd {
 .flap {
   display: flex;
   gap: 2px;
+}
+
+/* Airline: logo tile, then the split-flap name */
+.board__airline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.board__logo {
+  position: relative;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 6px 14px -6px rgba(0, 0, 0, 0.6);
+  opacity: 0.15;
+  transform: perspective(220px) rotateX(-90deg);
+}
+
+/* Flips down into place when its row settles; hides instantly when the board re-scrambles */
+.board__logo.is-in {
+  opacity: 1;
+  transform: perspective(220px) rotateX(0deg);
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.35), opacity 0.2s;
+}
+
+/* Split-flap hinge across the tile */
+.board__logo::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(10, 26, 58, 0.18);
+}
+
+.board__logo img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.board__logo--fill {
+  background: #0b1a33;
+}
+
+.board__logo.board__logo--fill img {
+  width: 100%;
+  height: 100%;
+}
+
+.board__logo--many {
+  background: var(--cell);
+  color: var(--acc-dark);
+}
+
+.board__logo--many::after {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.board__logo--many b {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--on-dark);
 }
 
 .flap__cell {
@@ -1681,6 +1755,13 @@ dd {
   perspective: 2200px;
 }
 
+/* Floats gently, and leans towards the mouse (--tx / --ty are set from JS) */
+.pp-tilt {
+  transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transition: transform 0.5s var(--ease-out);
+  animation: pp-float 6s ease-in-out infinite;
+}
+
 .pp-book {
   position: relative;
   width: calc(var(--pw) * 2);
@@ -1772,6 +1853,20 @@ dd {
     var(--navy);
   box-shadow: inset 8px 0 12px rgba(0, 0, 0, 0.35), 0 30px 60px rgba(10, 26, 58, 0.35);
   text-align: center;
+  overflow: hidden;
+}
+
+.pp-cover__front::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, rgba(255, 230, 160, 0), rgba(255, 230, 160, 0.28) 50%, rgba(255, 230, 160, 0));
+  transform: translateX(-120%) skewX(-18deg);
+  animation: pp-foil 4.5s ease-in-out 0.6s infinite;
+  pointer-events: none;
 }
 
 .pp-cover__back {
@@ -1801,6 +1896,7 @@ dd {
 }
 
 .pp-crest {
+  position: relative;
   width: 104px;
   height: 104px;
   border-radius: 50%;
@@ -1809,6 +1905,56 @@ dd {
   display: grid;
   place-items: center;
   color: var(--gold);
+}
+
+.pp-globe {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, rgba(217, 180, 90, 0.3), rgba(217, 180, 90, 0) 62%);
+}
+
+/* Meridian that turns, so the globe spins */
+.pp-globe::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 12px;
+  right: 12px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  animation: pp-globe 3.2s linear infinite;
+}
+
+/* Equator and two latitudes */
+.pp-globe::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--gold);
+  box-shadow: 0 -12px 0 rgba(217, 180, 90, 0.55), 0 12px 0 rgba(217, 180, 90, 0.55);
+}
+
+.pp-orbit {
+  position: absolute;
+  inset: 8px;
+  animation: spin 7s linear infinite;
+}
+
+.pp-orbit svg {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  margin-left: -9px;
+  filter: drop-shadow(0 0 4px rgba(217, 180, 90, 0.7));
 }
 
 .pp-cover__title span:last-child {
@@ -1848,14 +1994,98 @@ dd {
   margin-top: 18px;
 }
 
-.pp-holder img {
+.pp-photo {
+  position: relative;
+  flex-shrink: 0;
   width: 88px;
   height: 112px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.pp-holder img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 20%;
-  border-radius: 4px;
   filter: saturate(0.85);
-  flex-shrink: 0;
+}
+
+/* Security hologram drifting over the photo */
+.pp-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 0, 170, 0.35) 35%, rgba(0, 220, 255, 0.35) 45%, rgba(255, 240, 0, 0.3) 55%, transparent 70%);
+  background-size: 300% 100%;
+  mix-blend-mode: overlay;
+  animation: pp-holo 5s linear infinite;
+  pointer-events: none;
+}
+
+/* Passport reader sweeping the holder page once it opens */
+.pp-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 70px;
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0), rgba(37, 99, 235, 0.16) 80%, rgba(37, 99, 235, 0.9) 97%, rgba(37, 99, 235, 0));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-open .pp-scan {
+  animation: pp-scan 1.5s ease-in-out 1.4s both;
+}
+
+.pp-verified {
+  position: absolute;
+  top: 48px;
+  right: 20px;
+  z-index: 1;
+  padding: 4px 8px;
+  border: 2px solid var(--ok);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--ok);
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+
+.is-open .pp-verified {
+  animation: pp-verified 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) 2.9s both;
+}
+
+/* Machine-readable zone types itself in */
+.pp-mrz {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(36, 50, 79, 0.2);
+  font-family: var(--mono);
+  font-size: calc((var(--pw) - 44px) / 27);
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+.pp-mrz span {
+  clip-path: inset(0 100% 0 0);
+}
+
+.is-open .pp-mrz span {
+  animation: pp-type 1s steps(44) 1.9s both;
+}
+
+.is-open .pp-mrz span + span {
+  animation-delay: 2.5s;
 }
 
 .pp-fields {
@@ -1895,7 +2125,7 @@ dd {
   flex-wrap: wrap;
   align-content: space-evenly;
   justify-content: center;
-  gap: 10px 12px;
+  gap: 6px 12px;
   padding-top: 12px;
 }
 
@@ -1914,6 +2144,24 @@ dd {
   transform: rotate(var(--r));
   mix-blend-mode: multiply;
   opacity: 0;
+  position: relative;
+}
+
+/* Fill "backwards" only: once landed the stamp drops back to its plain, crisp style. */
+.pp-stamp.is-inked {
+  opacity: 1;
+  animation: pp-ink 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.3s backwards;
+}
+
+.pp-stamp.is-inked::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid currentColor;
+  border-radius: inherit;
+  opacity: 0;
+  animation: pp-ink-ring 0.6s ease-out 0.32s;
+  pointer-events: none;
 }
 
 .pp-stamp__top {
@@ -1949,9 +2197,64 @@ dd {
   padding: 8px 12px;
 }
 
-.is-open .pp-stamp {
-  animation: stamp-thump 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
-  animation-delay: calc(1.3s + var(--sd));
+/* The rubber stamp: glides to each visa, presses, lifts */
+.pp-stamper {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(var(--x), var(--y));
+  transition: transform 0.28s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.3s;
+}
+
+.pp-stamper.is-on {
+  opacity: 1;
+}
+
+.pp-stamper__body {
+  position: absolute;
+  left: -24px;
+  bottom: 0;
+  width: 48px;
+  height: 74px;
+  animation: pp-press 0.46s ease-in-out 0.24s both;
+}
+
+/* Wooden knob */
+.pp-stamper__body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c08552, #6b3f1f);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Neck, block and the inked rubber */
+.pp-stamper__body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  border-radius: 4px;
+  background:
+    linear-gradient(currentColor, currentColor) left bottom / 100% 6px no-repeat,
+    linear-gradient(#2d3142, #151824) left bottom 6px / 100% 16px no-repeat,
+    linear-gradient(90deg, #7a4a26, #b07a4a 50%, #7a4a26) center top / 14px 34px no-repeat;
+  filter: drop-shadow(0 6px 6px rgba(10, 26, 58, 0.35));
+}
+
+.pp-count {
+  min-width: 2ch;
+  text-align: right;
 }
 
 /* ───────── Final call ───────── */
@@ -2100,6 +2403,50 @@ dd {
   50%, 70% { transform: translateY(-40%); }
   75%, 95% { transform: translateY(-60%); }
   100% { transform: translateY(-80%); }
+}
+@keyframes pp-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+@keyframes pp-foil {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  45%, 100% { transform: translateX(330%) skewX(-18deg); }
+}
+@keyframes pp-globe {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(0.08); }
+  100% { transform: scaleX(1); }
+}
+@keyframes pp-holo {
+  from { background-position: 100% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes pp-scan {
+  0% { transform: translateY(-70px); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(var(--ph)); opacity: 0; }
+}
+@keyframes pp-verified {
+  from { transform: scale(2) rotate(-10deg); opacity: 0; }
+  to { transform: scale(1) rotate(-6deg); opacity: 1; }
+}
+@keyframes pp-type {
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes pp-press {
+  0% { transform: translateY(-22px); }
+  42%, 58% { transform: translateY(0) scaleY(0.95); }
+  100% { transform: translateY(-22px); }
+}
+@keyframes pp-ink {
+  from { transform: rotate(var(--r)) scale(1.3); opacity: 0; }
+  60% { transform: rotate(var(--r)) scale(0.96); opacity: 1; }
+  to { transform: rotate(var(--r)) scale(1); opacity: 1; }
+}
+@keyframes pp-ink-ring {
+  from { transform: scale(0.9); opacity: 0.6; }
+  to { transform: scale(1.12); opacity: 0; }
 }
 @keyframes stamp-in {
   from { transform: scale(2.4) rotate(-12deg); opacity: 0; }
@@ -2353,8 +2700,21 @@ dd {
   .board__row > :nth-child(3) { grid-area: airline; }
   .board__row > :nth-child(4) { grid-area: role; }
   .board__row > :nth-child(5) { grid-area: status; }
+  .board__logo {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+  }
+  .board__logo img {
+    width: 24px;
+    height: 24px;
+  }
+  .board__airline {
+    gap: 8px;
+  }
   .flap__cell {
-    width: min(20px, calc((100vw - 40px - 26px) / 14));
+    width: min(20px, calc((100vw - 40px - 26px - 38px) / 14));
     height: 30px;
     font-size: 15px;
     box-shadow: inset 0 -15px 0 var(--cell-b);
@@ -2514,6 +2874,13 @@ dd {
   }
   .pp-stamp {
     transform: rotate(var(--r));
+  }
+  .pp-verified {
+    opacity: 1;
+    transform: rotate(-6deg);
+  }
+  .pp-mrz span {
+    clip-path: none;
   }
   .pass__stamp {
     transform: rotate(-12deg);
