@@ -4,6 +4,7 @@ import { Departures } from './components/Departures'
 import { Hero } from './components/Hero'
 import { Intro } from './components/Intro'
 import { Passport } from './components/Passport'
+import { AutoScroll } from './components/AutoScroll'
 import { Baggage } from './components/Baggage'
 import { Lounge } from './components/Lounge'
 import { FinalCall, FlightMap, Header, Ticker } from './components/Sections'
@@ -36,6 +37,7 @@ export default function App() {
         <Passport />
         <FinalCall />
       </main>
+      <AutoScroll enabled={introDone} />
     </div>
   )
 }
