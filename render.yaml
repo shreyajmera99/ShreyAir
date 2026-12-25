@@ -1,0 +1,20 @@
+# Render Blueprint: tells Render how to build and run this site.
+# Render reads this when you create the service with New → Blueprint.
+services:
+  - type: web
+    name: shreyair
+    runtime: node
+    region: singapore # closest Render region to India
+    plan: free # switch to "starter" to keep the site always awake
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true # every push to main redeploys the site
+    domains:
+      - shreyajmera.in
+      - www.shreyajmera.in
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: TRUST_PROXY
+        value: "1"
