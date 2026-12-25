@@ -29,7 +29,7 @@ function FlipLine({ line }: { line: Line }) {
       {words.map(({ w, ask }, k) => (
         <span key={k}>
           {k > 0 && ' '}
-          <span className={ask ? 'hl__word accent-dark' : 'hl__word'} style={{ animationDelay: `${k * 0.05}s` }}>
+          <span className={ask ? 'hl__word accent-dark' : 'hl__word'} style={{ animationDelay: `${k * 0.08}s` }}>
             {w}
           </span>
         </span>
@@ -38,7 +38,7 @@ function FlipLine({ line }: { line: Line }) {
   )
 }
 
-const TYPE_MS = 600
+const TYPE_MS = 1000
 
 /** Typewriter: the line types itself out, with a blinking cursor. */
 function TypeLine({ line }: { line: Line }) {

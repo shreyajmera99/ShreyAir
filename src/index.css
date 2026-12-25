@@ -314,7 +314,7 @@ dd {
 }
 
 .intro--leaving {
-  animation: curtain-up 1.1s cubic-bezier(0.7, 0, 0.25, 1) forwards;
+  animation: curtain-up 1.5s cubic-bezier(0.7, 0, 0.25, 1) forwards;
 }
 
 .intro__plane {
@@ -323,7 +323,7 @@ dd {
   top: 50%;
   z-index: 2;
   color: var(--acc-dark);
-  animation: takeoff 3.4s cubic-bezier(0.5, 0, 0.6, 1) 0.4s both;
+  animation: takeoff 5s cubic-bezier(0.5, 0, 0.6, 1) 0.4s both;
 }
 
 .intro__line {
@@ -381,7 +381,7 @@ dd {
 
 .hl__word {
   display: inline-block;
-  animation: flip-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  animation: flip-in 0.85s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
 }
 
 .hl--flip {
@@ -395,15 +395,15 @@ dd {
   margin-left: 0.06em;
   vertical-align: -0.08em;
   background: var(--acc-dark);
-  animation: blink 0.8s steps(1) infinite;
+  animation: blink 1s steps(1) infinite;
 }
 
 .hl--focus {
-  animation: focus-in 0.7s var(--ease-out) both;
+  animation: focus-in 1.1s var(--ease-out) both;
 }
 
 .hl--slide {
-  animation: slide-in 0.6s var(--ease-out) both;
+  animation: slide-in 0.95s var(--ease-out) both;
 }
 
 /* Language indicator under the headline */
@@ -447,7 +447,7 @@ dd {
 }
 
 .intro-in {
-  animation: rise 0.9s var(--ease-out) both;
+  animation: rise 1.2s var(--ease-out) both;
 }
 
 .intro__bar {
@@ -463,7 +463,7 @@ dd {
   height: 100%;
   background: var(--acc-dark);
   transform-origin: 0 50%;
-  animation: load 6.2s ease-in-out 0.4s both;
+  animation: load 9.6s ease-in-out 0.4s both;
 }
 
 .intro__boarding {

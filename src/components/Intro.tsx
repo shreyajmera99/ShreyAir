@@ -13,9 +13,9 @@ interface IntroProps {
  * When the headline switches language (ms after the intro opens):
  * English → Hindi → Marathi → German → Spanish → English again.
  */
-const SWITCH_AT = [1700, 2750, 3800, 4850, 5900]
-const LIFT_AT = 6900
-const DONE_AT = 8100
+const SWITCH_AT = [2400, 4000, 5600, 7200, 8800]
+const LIFT_AT = 10200
+const DONE_AT = 11700
 
 /** "Namaste! Shrey Air is ready for take-off" boarding screen. Plays on every page load. */
 export function Intro({ onLift, onDone }: IntroProps) {
