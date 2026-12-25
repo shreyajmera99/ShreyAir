@@ -38,9 +38,9 @@ export interface BagTag {
 }
 
 export const bagTags: BagTag[] = [
-  { code: 'C#', name: 'BACKEND', items: '.NET · ASP.NET Core MVC · Razor · DI', tone: 'accent' },
+  { code: 'C#', name: 'BACKEND', items: '.NET · ASP.NET Core MVC · Node.js · Razor · DI', tone: 'accent' },
   { code: 'SQL', name: 'DATABASE', items: 'SQL Server · T-SQL · Stored Procs · Dapper · ADO.NET', tone: 'card' },
-  { code: 'NG', name: 'FRONTEND', items: 'Angular · JavaScript · jQuery · AJAX · Bootstrap', tone: 'soft' },
+  { code: 'NG', name: 'FRONTEND', items: 'React · TypeScript · Angular · JavaScript · jQuery · AJAX · Bootstrap', tone: 'soft' },
   { code: 'API', name: 'APIS & SECURITY', items: 'REST · Postman · Auth · RBAC', tone: 'card' },
   { code: 'BI', name: 'DATA', items: 'Power BI · Dashboards · KPI Monitoring', tone: 'accent' },
   { code: 'GIT', name: 'TOOLS', items: 'Visual Studio · SSMS · Git · Linux · Agile', tone: 'soft' },
