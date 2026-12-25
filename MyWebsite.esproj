@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.7845509">
+  <PropertyGroup>
+    <!-- F5 in Visual Studio runs the Vite dev server -->
+    <StartupCommand>npm run dev</StartupCommand>
+    <!-- Build in Visual Studio runs "npm run build" and outputs to dist -->
+    <ShouldRunBuildScript>true</ShouldRunBuildScript>
+    <BuildCommand>npm run build</BuildCommand>
+    <BuildOutputFolder>$(MSBuildProjectDirectory)\dist</BuildOutputFolder>
+  </PropertyGroup>
+</Project>
