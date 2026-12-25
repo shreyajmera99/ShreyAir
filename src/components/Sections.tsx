@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { bagTags, links, tickerItems } from '../data'
+import { links, tickerItems } from '../data'
 import { useReducedMotion } from '../hooks'
 import { Plane, PlanePath } from './icons'
 import { Reveal } from './Reveal'
@@ -91,49 +91,6 @@ export function FlightMap() {
           </svg>
         </Reveal>
       </div>
-    </section>
-  )
-}
-
-export function Baggage() {
-  const tags = [...bagTags, ...bagTags]
-  return (
-    <section id="baggage" className="section baggage">
-      <Reveal className="container section-head">
-        <h2 className="display">BAGGAGE CLAIM</h2>
-        <span className="mono">Belt 1 · skills I carry on every flight · hover to stop</span>
-      </Reveal>
-      <div className="baggage__window">
-        <div className="belt baggage__track">
-          {tags.map((t, i) => (
-            <div key={i} className={`tag tag--${t.tone}`} style={{ animationDelay: `${-(i % 6) * 0.4}s` }} aria-hidden={i >= bagTags.length}>
-              <span className="tag__hole" />
-              <strong className="tag__code">{t.code}</strong>
-              <span className="tag__name">{t.name}</span>
-              <span className="tag__items">{t.items}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="conveyor" aria-hidden="true" />
-    </section>
-  )
-}
-
-export function Lounge() {
-  return (
-    <section id="lounge" className="container section">
-      <Reveal className="lounge">
-        <div className="lounge__shine" aria-hidden="true" />
-        <div className="lounge__top mono">
-          <span>PRIORITY LOUNGE ACCESS</span>
-          <span>★★★</span>
-        </div>
-        <div>
-          <h2 className="lounge__title">RISING STAR AWARD</h2>
-          <p className="lounge__sub">eClinicalWorks · Implementation Tech Specialist</p>
-        </div>
-      </Reveal>
     </section>
   )
 }

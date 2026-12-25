@@ -1018,53 +1018,304 @@ dd {
   fill: var(--muted);
 }
 
-/* ───────── Baggage ───────── */
-.baggage__window {
+/* ───────── Baggage claim belt ───────── */
+.baggage {
+  --bag-w: 240px;
+  --bag-gap: 40px; /* bag + gap is a whole number of 40px belt slats */
+  --belt-h: 28px;
+}
+
+.claim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: -12px;
+}
+
+.claim-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.claim-light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.claim-light.is-on {
+  background: var(--ok);
+  animation: claim-pulse 1.6s ease-out infinite;
+}
+
+.claim-progress {
+  width: 88px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
   overflow: hidden;
-  padding-top: 8px;
 }
 
-.baggage__track {
-  --belt-gap: 20px;
+.claim-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
 }
 
-.tag {
-  width: 220px;
-  flex-shrink: 0;
-  border-radius: 14px;
-  padding: 18px;
+.claim-progress > .is-running {
+  animation: load 7s linear both;
+}
+
+.claim-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.claim-count {
+  min-width: 64px;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.claim-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--dark);
+  color: var(--on-dark);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s var(--ease-out), background 0.2s;
+}
+
+.claim-btn:hover {
+  background: var(--acc);
+  transform: translateY(-2px);
+}
+
+.claim-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.claim-btn:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 3px;
+}
+
+/* The belt runs the full width of the page; the first bag lines up with the content. */
+.claim {
+  overflow: hidden;
+  margin-top: 18px;
+  padding-top: 12px;
+  touch-action: pan-y;
+}
+
+.claim__track {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--bag-gap);
+  width: max-content;
+  padding: 0 0 calc(var(--belt-h) - 6px) max(32px, calc((100% - 1240px) / 2 + 32px));
+  transform: translateX(calc(var(--i) * (var(--bag-w) + var(--bag-gap)) * -1));
+  transition: transform 0.9s cubic-bezier(0.6, 0, 0.25, 1);
+}
+
+.claim__track.is-instant {
+  transition: none;
+}
+
+/* Belt surface: rubber slats that travel with the bags */
+.claim__track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--belt-h);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.25)),
+    repeating-linear-gradient(90deg, #22345f 0 37px, #0c1733 37px 40px);
+  border-top: 3px solid #3a4f80;
+}
+
+/* Steel rail and the base the belt runs on */
+.claim-frame {
+  height: 44px;
+  background:
+    linear-gradient(#dbe5f6, #93a7cc 45%, #6a7ea7) top / 100% 12px no-repeat,
+    radial-gradient(circle, #2f4372 0 6px, #1a2a52 7px 8px, transparent 9px) 0 22px / 40px 18px repeat-x,
+    var(--dark);
+}
+
+/* ── Bags ── */
+.bag {
+  --handle: var(--dark);
+  --rib: rgba(10, 26, 58, 0.05);
+  position: relative;
+  z-index: 1;
+  flex: 0 0 var(--bag-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 100%;
+}
+
+.bag--accent {
+  --handle: #1e3a8a;
+  --rib: rgba(255, 255, 255, 0.09);
+}
+
+.bag--soft {
+  --handle: #2c4f9e;
+}
+
+.bag__handle {
+  width: 84px;
+  height: 28px;
+  border: 7px solid var(--handle);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+}
+
+.bag__body {
+  position: relative;
+  width: 100%;
+  min-height: 268px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  transform-origin: 50% 0;
-  animation: swing 2.6s ease-in-out infinite;
+  padding: 82px 20px 26px;
+  border-radius: 22px;
+  background-color: var(--card);
+  background-image: repeating-linear-gradient(90deg, transparent 0 44px, var(--rib) 44px 48px);
+  color: var(--ink);
+  box-shadow:
+    inset 0 -10px 0 rgba(0, 0, 0, 0.07),
+    inset 0 0 0 2px rgba(10, 26, 58, 0.08),
+    0 18px 26px -16px rgba(10, 26, 58, 0.55);
 }
 
-.tag--accent {
-  background: var(--acc);
+/* Zip line round the lid */
+.bag__body::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 14px;
+  border-top: 2px dashed currentColor;
+  opacity: 0.18;
+}
+
+.bag--accent .bag__body {
+  background-color: var(--acc);
   color: var(--on-acc);
 }
 
-.tag--card {
-  background: var(--card);
-  color: var(--ink);
+.bag--soft .bag__body {
+  background-color: var(--soft);
 }
 
-.tag--soft {
-  background: var(--soft);
-  color: var(--ink);
+.bag__sticker {
+  position: absolute;
+  top: 26px;
+  left: 16px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: var(--dark);
+  color: var(--acc-dark);
+  transform: rotate(-6deg);
 }
 
-.tag__hole {
-  width: 16px;
-  height: 16px;
+.bag--accent .bag__sticker {
+  background: #fbbf24;
+  color: var(--dark);
+}
+
+.bag--card .bag__sticker {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* Airline tag hanging off the handle */
+.bag__tag {
+  position: absolute;
+  z-index: 2;
+  top: 26px;
+  left: calc(50% + 30px);
+  width: 46px;
+  padding: 14px 0 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--ink), 0 6px 10px -4px rgba(10, 26, 58, 0.4);
+  transform-origin: 50% -6px;
+  animation: swing 2.6s ease-in-out infinite;
+}
+
+.bag__tag::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--bg);
-  margin-bottom: 12px;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 
-.tag__code {
+.bag__tag::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  width: 2px;
+  height: 16px;
+  background: var(--ink);
+}
+
+.bag__tag-air {
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--acc);
+}
+
+.bag__tag-code {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.bag__tag-bars {
+  width: 30px;
+  height: 14px;
+  margin-top: 5px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 3px, var(--ink) 3px 4px, transparent 4px 6px);
+}
+
+.bag__code {
   font-weight: 900;
   font-stretch: 125%;
   font-size: 52px;
@@ -1072,38 +1323,110 @@ dd {
   letter-spacing: -0.02em;
 }
 
-.tag__name {
+.bag__name {
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 800;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
-.tag__items {
+.bag__items {
   font-size: 13px;
   margin-top: 8px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
-.conveyor {
-  height: 30px;
-  margin-top: 18px;
-  background-image: repeating-linear-gradient(90deg, var(--dark) 0 24px, var(--cell) 24px 48px);
-  animation: stripes 1.2s linear infinite;
+.bag__wheels {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 26px;
+  margin-top: -2px;
+}
+
+.bag__wheels i {
+  width: 16px;
+  height: 12px;
+  border-radius: 0 0 8px 8px;
+  background: var(--dark);
+}
+
+/* Each move jolts the bags a little, as a real belt does */
+.claim__track.is-jolt-0 .bag {
+  animation: bag-jolt-a 0.9s ease-out;
+}
+
+.claim__track.is-jolt-1 .bag {
+  animation: bag-jolt-b 0.9s ease-out;
 }
 
 /* ───────── Lounge & passport ───────── */
 .lounge {
+  --gold: #e7c46a;
+  --gold-deep: #b8862f;
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  min-height: 340px;
+  min-height: 560px;
   background: var(--dark);
   color: var(--on-dark);
   border-radius: 24px;
   padding: 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+}
+
+/* Photos from the awards night, drifting and cross-fading behind the card */
+.lounge__bg {
+  position: absolute;
+  inset: 0 0 0 26%;
+  z-index: -3;
+}
+
+.lounge__bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+  animation: lounge-drift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.lounge__bg img.is-on {
+  opacity: 1;
+}
+
+.lounge__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(55% 70% at 62% 42%, rgba(231, 196, 106, 0.2), transparent 70%),
+    linear-gradient(0deg, rgba(10, 26, 58, 0.92), rgba(10, 26, 58, 0) 48%),
+    linear-gradient(90deg, var(--dark) 0%, var(--dark) 26%, rgba(10, 26, 58, 0.72) 44%, rgba(10, 26, 58, 0.2) 64%, rgba(10, 26, 58, 0.6) 100%);
+}
+
+.lounge__sparks {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.lounge__sparks i {
+  position: absolute;
+  bottom: -24px;
+  font-style: normal;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(231, 196, 106, 0.8);
+  opacity: 0;
+  animation: spark-rise 10s linear infinite;
 }
 
 .lounge__shine {
@@ -1111,31 +1434,238 @@ dd {
   top: 0;
   bottom: 0;
   left: 0;
+  z-index: -1;
   width: 30%;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
-  animation: shine 4s ease-in-out infinite;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+  animation: shine 5s ease-in-out infinite;
+}
+
+.lounge__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-width: 0;
 }
 
 .lounge__top {
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  color: var(--acc-dark);
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.lounge__stars {
+  letter-spacing: 0.3em;
+  text-shadow: 0 0 12px rgba(231, 196, 106, 0.7);
+}
+
+.lounge__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(234, 242, 255, 0.75);
+}
+
+.lounge__eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 2px;
+  background: var(--gold);
 }
 
 .lounge__title {
+  margin-top: 14px;
   font-weight: 900;
   font-stretch: 120%;
-  font-size: clamp(40px, 4.6vw, 64px);
-  line-height: 0.92;
+  font-size: clamp(44px, 5.6vw, 86px);
+  line-height: 0.9;
   letter-spacing: -0.03em;
-  color: var(--acc-dark);
+  background: linear-gradient(100deg, var(--gold-deep) 0%, #f6dc8f 20%, #fff6d6 28%, var(--gold) 38%, var(--gold-deep) 55%, #f6dc8f 75%, var(--gold-deep) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-sheen 7s linear infinite;
 }
 
 .lounge__sub {
   font-size: 18px;
-  margin-top: 16px;
-  opacity: 0.85;
+  margin-top: 18px;
+  opacity: 0.9;
+}
+
+.lounge__dots {
+  display: flex;
+  gap: 4px;
+  margin-top: 26px;
+}
+
+.lounge__dots button {
+  padding: 10px 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.lounge__dots span {
+  display: block;
+  width: 26px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(234, 242, 255, 0.3);
+  transition: width 0.4s var(--ease-out), background 0.4s;
+}
+
+.lounge__dots .is-on span {
+  width: 46px;
+  background: var(--gold);
+}
+
+.lounge__dots button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Seat-back screen playing the clip from the stage */
+.ife {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+}
+
+.ife__bezel {
+  position: relative;
+  width: 248px;
+  padding: 12px 12px 8px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #22325c, #0b1531 70%);
+  box-shadow:
+    0 0 0 1px rgba(231, 196, 106, 0.4),
+    0 0 40px -6px rgba(231, 196, 106, 0.35),
+    0 30px 60px -20px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* The screen holds still so its buttons are easy to hit; only its glow breathes. */
+.ife__bezel::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  border-radius: 44px;
+  background: radial-gradient(closest-side, rgba(231, 196, 106, 0.38), rgba(231, 196, 106, 0));
+  pointer-events: none;
+  animation: ife-glow 3.2s ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+
+.ife__screen {
+  position: relative;
+  aspect-ratio: 464 / 832;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+}
+
+.ife__screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Glass glare */
+.ife__screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 38%);
+  pointer-events: none;
+}
+
+.ife__tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  background: rgba(10, 26, 58, 0.72);
+}
+
+.ife__rec {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: blink 1.2s steps(1) infinite;
+}
+
+.ife__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ife__controls span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--dmuted);
+}
+
+.ife__controls button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--on-dark);
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.12s, color 0.12s, transform 0.12s var(--ease-out);
+}
+
+.ife__controls button:hover {
+  background: var(--gold);
+  color: var(--dark);
+  transform: scale(1.06);
+}
+
+.ife__controls button:active {
+  transform: scale(0.9);
+  transition-duration: 0.05s;
+}
+
+.ife__controls button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.ife figcaption {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold);
 }
 
 /* ───────── Passport ───────── */
@@ -1585,8 +2115,37 @@ dd {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-@keyframes stripes {
-  to { background-position: -48px 0; }
+@keyframes lounge-drift {
+  from { transform: scale(1.04) translate(0, 0); }
+  to { transform: scale(1.16) translate(-2%, -1.5%); }
+}
+@keyframes spark-rise {
+  0% { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+  12% { opacity: 0.9; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(-640px) rotate(200deg) scale(1); opacity: 0; }
+}
+@keyframes gold-sheen {
+  from { background-position: 0% 0; }
+  to { background-position: -250% 0; }
+}
+@keyframes ife-glow {
+  from { opacity: 0.35; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+@keyframes claim-pulse {
+  from { box-shadow: 0 0 0 0 rgba(10, 127, 63, 0.5); }
+  to { box-shadow: 0 0 0 8px rgba(10, 127, 63, 0); }
+}
+@keyframes bag-jolt-a {
+  20% { transform: rotate(calc(var(--dir) * 2.5deg)); }
+  55% { transform: rotate(calc(var(--dir) * -1.2deg)); }
+  to { transform: none; }
+}
+@keyframes bag-jolt-b {
+  20% { transform: rotate(calc(var(--dir) * 2.5deg)); }
+  55% { transform: rotate(calc(var(--dir) * -1.2deg)); }
+  to { transform: none; }
 }
 @keyframes swing {
   0%, 100% { transform: rotate(-3deg); }
@@ -1810,22 +2369,57 @@ dd {
   }
 
   /* Baggage */
-  .tag {
-    width: 180px;
-    padding: 16px 14px;
+  .baggage {
+    --bag-w: 200px;
   }
-  .tag__code {
+  .claim__track {
+    padding-left: 20px;
+  }
+  .bag__body {
+    min-height: 250px;
+    padding: 78px 14px 22px;
+  }
+  .bag__code {
     font-size: 42px;
+  }
+  .bag__tag {
+    left: calc(50% + 24px);
+  }
+  .claim-bar {
+    margin-top: -8px;
   }
 
   /* Lounge & passport */
   .lounge {
-    min-height: 260px;
+    grid-template-columns: 1fr;
+    min-height: 0;
     padding: 28px;
-    gap: 32px;
+    gap: 36px;
+  }
+  /* Photo on top, so the stage stays clear of the title */
+  .lounge__bg {
+    inset: 0 0 auto;
+    height: 330px;
+  }
+  .lounge__veil {
+    background:
+      radial-gradient(80% 30% at 50% 40%, rgba(231, 196, 106, 0.16), transparent 70%),
+      linear-gradient(180deg, rgba(10, 26, 58, 0.7) 0px, rgba(10, 26, 58, 0.1) 90px, rgba(10, 26, 58, 0.1) 230px, var(--dark) 330px);
+  }
+  .lounge__main {
+    gap: 0;
+  }
+  .lounge__body {
+    margin-top: 236px;
   }
   .lounge__title {
-    font-size: clamp(34px, 10vw, 48px);
+    font-size: clamp(38px, 11vw, 52px);
+  }
+  .ife {
+    justify-self: center;
+  }
+  .ife__bezel {
+    width: 220px;
   }
 
   /* Passport: one page wide; the cover swings away to the left */

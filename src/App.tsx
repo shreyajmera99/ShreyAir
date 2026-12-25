@@ -4,7 +4,9 @@ import { Departures } from './components/Departures'
 import { Hero } from './components/Hero'
 import { Intro } from './components/Intro'
 import { Passport } from './components/Passport'
-import { Baggage, FinalCall, FlightMap, Header, Lounge, Ticker } from './components/Sections'
+import { Baggage } from './components/Baggage'
+import { Lounge } from './components/Lounge'
+import { FinalCall, FlightMap, Header, Ticker } from './components/Sections'
 import { prefersReducedMotion } from './hooks'
 
 /** The Namaste welcome plays on every page load, except for visitors who ask for reduced motion. */
