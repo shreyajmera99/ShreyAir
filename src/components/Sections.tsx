@@ -150,9 +150,6 @@ export function FinalCall() {
           <a className="btn btn--card" href={links.linkedin} target="_blank" rel="noreferrer">
             LinkedIn ↗
           </a>
-          <a className="btn btn--card" href={links.resume} target="_blank" rel="noreferrer">
-            Résumé ↗
-          </a>
         </div>
         <div className="lights" aria-hidden="true">
           {Array.from({ length: 24 }, (_, i) => (

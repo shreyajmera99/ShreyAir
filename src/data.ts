@@ -1,7 +1,6 @@
 export const links = {
   email: 'ajmerashrey83@gmail.com',
   linkedin: 'https://www.linkedin.com/in/shrey-ajmera',
-  resume: 'https://resume.io/r/oJI5el5sJ',
 }
 
 export const rotatingRoles = [
