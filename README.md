@@ -39,14 +39,18 @@ To get messages by email, copy `.env.example` to `.env` and fill in the SMTP set
 
 `.env` and `server/data/` are git-ignored, so passwords and messages are never committed.
 
-## Production
+## Hosting (Vercel)
+
+The live site is hosted on **Vercel** as a static site. `vercel.json` holds the build settings and security headers, and every push to `main` redeploys it. The Node.js server does not run on Vercel; nothing on the live site needs it right now.
+
+## Running the Node.js server yourself
 
 ```bash
 npm run build   # type-checks the front end and back end, builds the React app into dist/
 npm start       # one Node.js server serves the site and the API on PORT (default 3001)
 ```
 
-Host it on any platform that runs Node.js, such as Render, Railway or a VPS. If it runs behind a proxy, set `TRUST_PROXY=1`.
+This works on any platform that runs Node.js, such as Render, Railway or a VPS. If it runs behind a proxy, set `TRUST_PROXY=1`.
 
 ## Other scripts
 
