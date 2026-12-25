@@ -224,7 +224,15 @@ dd {
   font-size: 18px;
 }
 
+/* Logo: a plane takes off through the badge on a loop, with a shine,
+   a radar ping and a shimmer on "AIR", all on the same 3.6s beat. */
+.brand {
+  --brand-beat: 3.6s;
+}
+
 .brand__mark {
+  position: relative;
+  overflow: hidden;
   width: 36px;
   height: 36px;
   border-radius: 10px;
@@ -232,6 +240,31 @@ dd {
   color: var(--on-acc);
   display: grid;
   place-items: center;
+  animation: brand-ping var(--brand-beat) ease-out infinite;
+}
+
+.brand__plane {
+  display: grid;
+  animation: brand-fly var(--brand-beat) cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.brand__mark::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.5) 50%, transparent 58%);
+  transform: translateX(-100%);
+  animation: brand-shine var(--brand-beat) ease-in-out infinite;
+  pointer-events: none;
+}
+
+.brand__air {
+  background: linear-gradient(90deg, var(--sky) 0%, #60a5fa 25%, var(--sky) 50%, #60a5fa 75%, var(--sky) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brand-sheen var(--brand-beat) linear infinite;
 }
 
 .site-nav {
@@ -1558,6 +1591,25 @@ dd {
 @keyframes swing {
   0%, 100% { transform: rotate(-3deg); }
   50% { transform: rotate(3deg); }
+}
+@keyframes brand-fly {
+  0% { transform: translate(-30px, 30px); }
+  20% { transform: translate(0, 0); }
+  45% { transform: translate(0, -1.5px); }
+  68% { transform: translate(0, 0); }
+  88%, 100% { transform: translate(30px, -30px); }
+}
+@keyframes brand-shine {
+  0%, 62% { transform: translateX(-100%); }
+  88%, 100% { transform: translateX(100%); }
+}
+@keyframes brand-ping {
+  0%, 66% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+  95%, 100% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+}
+@keyframes brand-sheen {
+  from { background-position: 0% 0; }
+  to { background-position: -200% 0; }
 }
 @keyframes slide-in {
   from { transform: translateY(0.6em) rotate(2deg); opacity: 0; }

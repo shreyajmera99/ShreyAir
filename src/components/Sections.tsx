@@ -8,10 +8,14 @@ export function Header() {
   return (
     <header className="site-header container">
       <a href="#top" className="brand">
-        <span className="brand__mark">
-          <Plane size={20} heading={0} />
+        <span className="brand__mark" aria-hidden="true">
+          <span className="brand__plane">
+            <Plane size={20} heading={45} />
+          </span>
         </span>
-        SHREY AIR
+        <span>
+          SHREY <span className="brand__air">AIR</span>
+        </span>
       </a>
       <nav aria-label="Main" className="site-nav hide-m">
         <a href="#departures">DEPARTURES</a>
