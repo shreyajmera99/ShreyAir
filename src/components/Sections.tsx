@@ -148,9 +148,11 @@ export function FinalCall() {
         </div>
         <h2 className="final__title">Your next project is now boarding.</h2>
         <div className="final__ctas">
-          <a className="btn btn--dark" href={`mailto:${links.email}`}>
-            {links.email}
-          </a>
+          {links.emails.map((email) => (
+            <a key={email} className="btn btn--dark" href={`mailto:${email}`}>
+              {email}
+            </a>
+          ))}
           <a className="btn btn--card" href={links.linkedin} target="_blank" rel="noreferrer">
             LinkedIn ↗
           </a>

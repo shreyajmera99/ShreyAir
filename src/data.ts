@@ -1,5 +1,5 @@
 export const links = {
-  email: 'ajmerashrey83@gmail.com',
+  emails: ['ajmerashrey83@gmail.com', 'ajmerashrey@yahoo.com'],
   linkedin: 'https://www.linkedin.com/in/shrey-ajmera',
 }
 
