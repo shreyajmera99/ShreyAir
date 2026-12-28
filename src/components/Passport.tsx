@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent } from 'react'
-import shreyPhoto from '../assets/shrey.jpg'
+import shreyPhoto from '../assets/shrey.webp'
 import { stamps } from '../data'
 import { useOnEnter, useReducedMotion } from '../hooks'
 import { Plane } from './icons'
@@ -155,7 +155,7 @@ export function Passport() {
                 </span>
                 <span className="pp-holder">
                   <span className="pp-photo">
-                    <img src={shreyPhoto} alt="" width={88} height={112} />
+                    <img src={shreyPhoto} alt="" width={88} height={112} loading="lazy" decoding="async" />
                   </span>
                   <span className="pp-fields">
                     <span>

@@ -4,8 +4,8 @@ const CSP = [
   "default-src 'self'",
   "script-src 'self'",
   // React sets inline style attributes for the animations; Google Fonts serves the stylesheet.
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   "img-src 'self' data:",
   "connect-src 'self'",
   "base-uri 'self'",

@@ -1,4 +1,4 @@
-import shreyPhoto from '../assets/shrey.jpg'
+import shreyPhoto from '../assets/shrey.webp'
 import { links, rotatingRoles } from '../data'
 import { Plane } from './icons'
 
@@ -108,6 +108,7 @@ export function Hero() {
                 alt="Shrey smiling in a white shirt and clear glasses in a sunlit café with plants and orange fringed lamps"
                 width={132}
                 height={172}
+                fetchPriority="high"
               />
               <div className="pass__info">
                 <div className="mono label">PASSENGER</div>

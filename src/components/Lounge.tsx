@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import award1 from '../assets/award/award-1.jpg'
-import award2 from '../assets/award/award-2.jpg'
-import award3 from '../assets/award/award-3.jpg'
+import award1 from '../assets/award/award-1.webp'
+import award2 from '../assets/award/award-2.webp'
+import award3 from '../assets/award/award-3.webp'
+import poster from '../assets/award/award-poster.webp'
 import clip from '../assets/award/award.mp4'
 import { useReducedMotion } from '../hooks'
 import { Reveal } from './Reveal'
@@ -169,7 +170,7 @@ export function Lounge() {
               <video
                 ref={video}
                 src={near ? clip : undefined}
-                poster={award2}
+                poster={near ? poster : undefined}
                 muted
                 playsInline
                 preload="metadata"
